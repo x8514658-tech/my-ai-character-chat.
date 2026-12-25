@@ -1,0 +1,66 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#111827">
+  <title>My AI Character Chat</title>
+  <style>
+    :root{color-scheme:dark;--bg:#0b1020;--panel:#151d32;--line:#29334d;--muted:#aab4ca;--accent:#9b8cff}
+    *{box-sizing:border-box}body{margin:0;background:radial-gradient(circle at top,#202447 0,#0b1020 55%);font:16px system-ui,-apple-system,Segoe UI,sans-serif;color:#f5f6ff;min-height:100vh}
+    .wrap{max-width:980px;margin:auto;padding:28px 18px 60px}.top{display:flex;align-items:center;justify-content:space-between;gap:12px}
+    .brand{font-weight:750;letter-spacing:.2px}.tag{color:#c7c1ff;font-size:13px;border:1px solid #5c548c;padding:6px 10px;border-radius:99px}
+    h1{font-size:clamp(30px,6vw,48px);line-height:1.08;margin:54px 0 14px;max-width:700px}
+    .sub{color:var(--muted);max-width:650px;line-height:1.65}
+    .panel{margin-top:28px;background:#151d32eF;border:1px solid var(--line);border-radius:22px;padding:22px;box-shadow:0 18px 60px #0005}
+    .row{display:flex;gap:12px;flex-wrap:wrap}.field{flex:1;min-width:190px}
+    label{display:block;color:#c7cde0;font-size:13px;margin:0 0 7px}
+    input,textarea{width:100%;border:1px solid #394563;background:#0d1426;color:white;border-radius:12px;padding:13px;font:inherit;outline:none}
+    input:focus,textarea:focus{border-color:var(--accent)}button{border:0;border-radius:12px;padding:13px 18px;font:650 15px system-ui;cursor:pointer;background:var(--accent);color:#111128}
+    button.secondary{background:#28334d;color:#f5f6ff;border:1px solid #3a4767}
+    .actions{display:flex;gap:10px;flex-wrap:wrap;margin-top:16px}.note{font-size:13px;color:var(--muted);line-height:1.55;margin-top:15px}
+    .status{margin-top:14px;color:#d7d2ff;min-height:22px}.features{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:12px;margin-top:24px}
+    .feature{background:#121a2d;border:1px solid var(--line);padding:16px;border-radius:16px}.feature b{display:block;margin-bottom:6px}.feature span{font-size:13px;color:var(--muted);line-height:1.5}
+    footer{margin-top:28px;color:#7f8aa5;font-size:12px}
+  </style>
+</head>
+<body>
+  <main class="wrap">
+    <div class="top"><div class="brand">✦ My AI Character Chat</div><div class="tag">Early setup</div></div>
+    <h1>Your characters.<br> Your conversations.</h1>
+    <p class="sub">A personal space for creating AI characters and chatting with them. This is the first website setup screen; account security, cloud saving, AI chat and image generation will be connected in later steps.</p>
+
+    <section class="panel" aria-labelledby="start-title">
+      <h2 id="start-title" style="margin:0 0 8px">Welcome</h2>
+      <p class="sub" style="margin:0 0 20px">The website is being set up. No account or private data is collected on this page yet.</p>
+      <div class="row">
+        <div class="field"><label for="displayName">What should we call you? (optional)</label><input id="displayName" placeholder="Enter a display name"></div>
+      </div>
+      <div class="actions">
+        <button id="continueBtn" type="button">Continue to setup preview</button>
+        <button class="secondary" id="infoBtn" type="button">What comes next?</button>
+      </div>
+      <div class="status" id="status" role="status" aria-live="polite"></div>
+      <p class="note">This starter page does not yet provide real login, AI replies, cloud storage, voice chat or image generation. Do not enter passwords, phone numbers or private information here.</p>
+    </section>
+
+    <section class="features" aria-label="Planned features">
+      <div class="feature"><b>✧ Your own characters</b><span>Create characters with custom names, pictures, personalities and backgrounds.</span></div>
+      <div class="feature"><b>▣ Private accounts</b><span>Each account will have separate chats, memories and saved images after secure sign-in is connected.</span></div>
+      <div class="feature"><b>▧ Scene images</b><span>Image creation will be added only after a safe, affordable generation method is selected.</span></div>
+      <div class="feature"><b>◖ Voice chat</b><span>Speech input and spoken replies will be added where the browser supports them.</span></div>
+    </section>
+    <footer>Starter version · No paid services or billing are connected.</footer>
+  </main>
+  <script>
+    const status = document.getElementById('status');
+    document.getElementById('continueBtn').addEventListener('click', () => {
+      const name = document.getElementById('displayName').value.trim();
+      status.textContent = name ? `Welcome, ${name}. The next setup step is connecting secure sign-in.` : 'Welcome. The next setup step is connecting secure sign-in.';
+    });
+    document.getElementById('infoBtn').addEventListener('click', () => {
+      status.textContent = 'Next: connect a free-tier authentication and database service, then add the local AI chat model. Free plans have usage limits.';
+    });
+  </script>
+</body>
+</html>
